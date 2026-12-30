@@ -1,10 +1,10 @@
-# 청서 건축 CHEONGSEO ARCHITECTS — 건축 사무실 샘플 웹페이지 (진한 남색 · GEO 샘플)
+# 청솔 건축 CHEONGSOL ARCHITECTS — 건축 사무실 샘플 웹페이지 (진한 남색 · GEO 샘플)
 
 김상순 님(IroKAI Lab)이 2026-12-30 밤 통화에서 지시한 **건축·인테리어 설계 사무소 소개 샘플 페이지** 완성본입니다.
 앞서 만든 와인바 샘플(`projects/winebar-sample/`)의 틀(사진 중심 hero, 갤러리, 16개 언어, 하단 크레딧)을 이어 가되, 색은 **진한 남색(navy) + 절제한 골드**, 내용은 **GEO(Generative Engine Optimization) 샘플**로 만들었습니다.
 
-- 이 폴더 안에만 있습니다. **외부 배포·GitHub push·`kimsangsoon.com` 수정은 하지 않았습니다.**
-- 사무소명 **청서 건축(CHEONGSEO ARCHITECTS)**, 사람·주소·전화·프로젝트·수치·답변은 **모두 가상·자리표시자**입니다. 실제 회사·실존 인물이 아닙니다.
+- GitHub Pages로 배포되어 있습니다 — **https://labor-guide.github.io/architecture-sample/** (저장소 `labor-guide/architecture-sample`, main / ). `kimsangsoon.com`은 수정하지 않았습니다.
+- 사무소명 **청솔 건축(CHEONGSOL ARCHITECTS)**, 사람·주소·전화·프로젝트·수치·답변은 **모두 가상·자리표시자**입니다. 실제 회사·실존 인물이 아닙니다.
 
 ## 바로 열기
 - `index.html` 을 브라우저로 열면 됩니다 (인터넷 없이 로컬 동작 — 사진·폰트 모두 로컬 파일).
@@ -14,7 +14,7 @@
 
 ## 구성 (위에서 아래로, 사진 중심)
 1. **샘플 고지 바** — "샘플 페이지입니다" (16개 언어로 전환)
-2. **헤더** — 청서 건축 로고, 메뉴 7개(스튜디오·서비스·프로젝트·평형 가이드·공간·갤러리·오시는 길), 16개 언어 선택기, `상담 문의` 버튼
+2. **헤더** — 첫 화면 전용 표기 **이로운 AI 청솔 건축**(영문 IROKAI AI CHEONGSOL ARCHITECTS) 로고, 메뉴 7개(스튜디오·서비스·프로젝트·평형 가이드·공간·갤러리·오시는 길), 16개 언어 선택기, `상담 문의` 버튼
 3. **Hero(첫 화면)** — 해 질 녘 불 켜진 현대 주택 사진이 화면을 꽉 채우고, 그 위에 태그라인 `건축 설계 · 인테리어 · 시공 감리 — 서울`, 제목 "선을 긋고, 공간에 삶을 담습니다"
 4. **스튜디오(소개)** — "도면 위에서 시작해, 사람의 하루로 끝나는 일" + 사진 3장 + 3기둥(건축 설계·인테리어 디자인·시공 감리) + 예시 수치 3개(120+ / 18년 / 32명, 모두 예시 표기)
 5. **서비스** — 사진 4장 + 특징 4개(건축 설계·인테리어·시공 감리·공간 컨설팅) + 프로젝트 진행 과정 4단계(상담·현장 조사 → 개념 설계 → 실시 설계·인허가 → 시공 감리·준공) + 배너
@@ -32,7 +32,7 @@
 ### 1) 구조화 데이터 (JSON-LD, `<head>` 안 `@graph` 13개 노드)
 | @type | 개수 | 내용 |
 |---|---|---|
-| Organization | 1 | 청서 건축(CHEONGSEO ARCHITECTS) · 설립 2008 · 대표 D. Kim(가상) · 주소(성동구, 준비 중) · areaServed 서울·경기·인천 · knowsLanguage 16개 · `disambiguatingDescription`에 가상 샘플임을 명시 |
+| Organization | 1 | 청솔 건축(CHEONGSOL ARCHITECTS) · 설립 2008 · 대표 D. Kim(가상) · 주소(성동구, 준비 중) · areaServed 서울·경기·인천 · knowsLanguage 16개 · `disambiguatingDescription`에 가상 샘플임을 명시 |
 | WebSite | 1 | 16개 언어 inLanguage, publisher → Organization |
 | WebPage | 1 | 이름·설명·대표 이미지(hero.jpg)·breadcrumb·날짜 |
 | BreadcrumbList | 1 | 홈 → 프로젝트 → 평형 가이드 → 공간 소개 → 자주 묻는 질문 (5단계) |
@@ -61,17 +61,17 @@
 - `robots.txt` — GPTBot · OAI-SearchBot · ChatGPT-User · PerplexityBot · Perplexity-User · ClaudeBot · Claude-User · Claude-SearchBot · Google-Extended · Applebot-Extended · CCBot · Amazonbot · cohere-ai · meta-externalagent · Yeti · NaverBot · Daum 등 **AI 크롤러 명시 허용** + Sitemap
 - `sitemap.xml` — 단일 URL + 16개 언어 `xhtml:link` 대체 링크
 - `llms.txt` — 사무소·서비스·용어·평형 표·공간·FAQ 12문항·앵커·색인 파일을 AI 읽기용으로 요약
-- 이미지 `alt`: 구체적 설명(예: "해 질 녘 창마다 불이 켜진 2층 현대 주택 외관 — 청서 건축 샘플 대표 사진", "책상 위에 펼친 건축 설계 도면과 노트북, 스케치 도구"). 갤러리는 `data-cap`으로 16개 언어 alt 전환.
+- 이미지 `alt`: 구체적 설명(예: "해 질 녘 창마다 불이 켜진 2층 현대 주택 외관 — 청솔 건축 샘플 대표 사진", "책상 위에 펼친 건축 설계 도면과 노트북, 스케치 도구"). 갤러리는 `data-cap`으로 16개 언어 alt 전환.
 
 > **검색 콘솔 등록은 배포 뒤에**: 위 canonical·og:url·sitemap·robots·llms.txt 안의 주소는 `https://labor-guide.github.io/architecture-sample/` 를 가정한 **예상 배포 주소**입니다(와인바 샘플의 `labor-guide.github.io/winebar-sample/` 패턴). 실제 배포 위치가 다르면 이 주소들을 바꾼 뒤, Google Search Console·네이버 서치어드바이저·빙 웹마스터에 사이트와 `sitemap.xml`을 등록하면 됩니다.
 
 ## 16개 언어
 한국어(ko) · English(en) · 日本語(ja) · 中文(zh, 간체) · Español(es) · Tiếng Việt(vi) · ไทย(th) · Bahasa Indonesia(id) · Tagalog(tl) · العربية(ar) · Deutsch(de) · Français(fr) · Português(pt) · Русский(ru) · हिन्दी(hi) · Türkçe(tr)
 
-- 와인바 샘플과 같은 구조(`i18n/*.js`, `window.I18N`)입니다. **키 278개 × 16언어 = 4,448줄**, 키 누락·빈 번역 0(스크립트 검수).
+- 와인바 샘플과 같은 구조(`i18n/*.js`, `window.I18N`)입니다. **키 281개 × 16언어 = 4,496줄**, 키 누락·빈 번역 0(스크립트 검수).
 - 고지 바·헤더·Hero·소개·서비스·진행 과정·프로젝트 15건·평형 가이드(정의·카드·표)·공간 배치·공간 표·갤러리 캡션·팀·FAQ 12문항·오시는 길·푸터·버튼·aria 라벨·문서 제목·메타 설명까지 전부 전환됩니다.
 - **아랍어(RTL)**: 페이지 전체 방향은 LTR 유지, 문단 요소에만 `dir="rtl"`(아랍어에서 279개 요소) + 전용 폰트. 레이아웃·가로 넘침 없음 확인.
-- 언어 선택은 `localStorage`(`cheongseo-lang`)에 기억됩니다.
+- 언어 선택은 `localStorage`(`cheongsol-lang`)에 기억됩니다.
 
 ## 사진 (총 41장, 모두 Unsplash License)
 - 상업 이용 가능한 무료 라이선스(Unsplash License) 실제 사진만 사용. **AI 생성 이미지 없음.**
@@ -125,7 +125,7 @@
 ## 폰트 (로컬 번들, OFL)
 - Cormorant Garamond — 라틴 제목 세리프 (Google Fonts, SIL OFL)
 - Noto Sans / Noto Sans Thai / Noto Sans Arabic — 라틴·타이·아랍어 (Google Fonts, SIL OFL) — 와인바 샘플의 같은 폰트 파일
-- `cheongseo-serif-cjk.woff2` — Noto Serif CJK KR에서 이 페이지의 한·중·일 글자만 서브셋 (SIL OFL, 약 406KB)
+- `cheongsol-serif-cjk.woff2` — Noto Serif CJK KR에서 이 페이지의 한·중·일 글자만 서브셋 (SIL OFL, 약 406KB)
 
 ## 파일 구조
 ```
@@ -163,6 +163,6 @@ projects/architecture-sample/
 - 미리보기(`previews/`): `desktop-1280x800-full.jpg`, `mobile-390x844-full.jpg`, `languages-16-sheet.png`
 
 ## 샘플·가상 정보 안내
-- 사무소 **청서 건축(CHEONGSEO ARCHITECTS)** 과 대표·팀(D. Kim 등), 프로젝트 15건, 수치(120+, 18년, 32명), 평형 유형(TYPE 24A·33B·42C·50D)과 면적, 공간 배치(48평·9개 공간), FAQ 답변(비용·기간)은 **모두 예시**입니다.
+- 사무소 **청솔 건축(CHEONGSOL ARCHITECTS)** 과 대표·팀(D. Kim 등), 프로젝트 15건, 수치(120+, 18년, 32명), 평형 유형(TYPE 24A·33B·42C·50D)과 면적, 공간 배치(48평·9개 공간), FAQ 답변(비용·기간)은 **모두 예시**입니다.
 - 주소·전화·이메일·지도·예약 채널은 지어내지 않고 "준비 중(샘플)"으로 두었습니다 (개인정보 없음).
-- 와인바 샘플과 달리 외부 링크(동시통역 등)나 실제 서비스 연결은 넣지 않았습니다.
+- 외부 링크는 평형 가이드의 와인바 샘플 페이지(https://labor-guide.github.io/winebar-sample/)와 푸터의 기획자 표기(kimsangsoon.com) 두 곳뿐입니다. 실제 서비스 연결은 넣지 않았습니다.

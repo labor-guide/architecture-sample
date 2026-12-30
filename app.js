@@ -1,5 +1,5 @@
 /* ==========================================================================
-   청서 건축 CHEONGSEO ARCHITECTS — app.js
+   청솔 건축 CHEONGSOL ARCHITECTS — app.js
    · 16개 언어 전환 (기본 한국어, 아랍어는 문단별 dir="rtl")
    · 프로젝트 탭 · 갤러리 라이트박스 · 모바일 메뉴 · 헤더 스크롤
    · 스크롤에 따른 미세한 움직임(hero 패럴랙스 · 등장 모션 · 진행 바)
@@ -117,7 +117,7 @@
     if (lightboxOpen) updateLightbox();
 
     if (persist !== false) {
-      try { localStorage.setItem('cheongseo-lang', lang); } catch (e) {}
+      try { localStorage.setItem('cheongsol-lang', lang); } catch (e) {}
     }
   }
 
@@ -233,6 +233,35 @@
     onScroll();
   }
 
+  /* ---------------- copy protection (사진 저장 억제) ---------------- */
+  function initCopyProtection() {
+    var WM = '샘플 · 기획자 김상순';
+    $$('img').forEach(function (img) {
+      img.setAttribute('draggable', 'false');
+      var host = img.parentElement;
+      if (!host) return;
+      if (host.querySelector(':scope > .img-shield')) return;
+      var cs = window.getComputedStyle(host);
+      if (cs.position === 'static') host.classList.add('img-shield-host');
+      var sh = document.createElement('span');
+      sh.className = 'img-shield';
+      sh.setAttribute('aria-hidden', 'true');
+      var wm = document.createElement('i');
+      wm.className = 'img-wm';
+      wm.textContent = WM;
+      sh.appendChild(wm);
+      host.appendChild(sh);
+    });
+    document.addEventListener('contextmenu', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('img, .img-shield')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', function (e) {
+      var t = e.target;
+      if (t && (t.tagName === 'IMG' || (t.closest && t.closest('.img-shield')))) e.preventDefault();
+    });
+  }
+
   /* ---------------- init ---------------- */
   function init() {
     GAL = $$('.g-item');
@@ -241,7 +270,7 @@
     var qs = '';
     try { qs = new URLSearchParams(window.location.search).get('lang') || ''; } catch (e) {}
     var saved = null;
-    try { saved = localStorage.getItem('cheongseo-lang'); } catch (e) {}
+    try { saved = localStorage.getItem('cheongsol-lang'); } catch (e) {}
     var initial = (SUPPORTED.indexOf(qs) !== -1) ? qs : ((saved && SUPPORTED.indexOf(saved) !== -1) ? saved : 'ko');
     applyLang(initial, false);
 
@@ -344,6 +373,7 @@
     if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
     initMotion();
+    initCopyProtection();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

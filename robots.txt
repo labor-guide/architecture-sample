@@ -1,4 +1,4 @@
-# 청서 건축 CHEONGSEO ARCHITECTS — 샘플 페이지 (GEO)
+# 청솔 건축 CHEONGSOL ARCHITECTS — 샘플 페이지 (GEO)
 # 가상의 건축사사무소입니다. 검색·AI 크롤러의 색인을 모두 허용합니다.
 # 배포 위치: https://labor-guide.github.io/architecture-sample/
 
